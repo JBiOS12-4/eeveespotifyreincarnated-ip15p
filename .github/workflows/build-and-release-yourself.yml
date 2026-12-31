@@ -71,7 +71,11 @@ jobs:
           if brew list --versions openssl@1.1 >/dev/null 2>&1; then
             brew unlink openssl@1.1
           fi
-          HOMEBREW_NO_INSTALL_UPGRADE=1 brew install make dpkg ldid wget
+          for tool in make dpkg ldid wget; do
+            if [ -z "$(brew list --versions "$tool" 2>/dev/null)" ]; then
+              HOMEBREW_NO_INSTALL_UPGRADE=1 brew install "$tool"
+            fi
+          done
           echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
           python3 -m pip install --upgrade --break-system-packages \
               git+https://github.com/asdfzxcvbn/pyzule-rw.git
