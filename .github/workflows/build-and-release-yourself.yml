@@ -68,7 +68,10 @@ jobs:
 
       - name: Install build tools
         run: |
-          brew install make dpkg ldid wget
+          if brew list --versions openssl@1.1 >/dev/null 2>&1; then
+            brew unlink openssl@1.1
+          fi
+          HOMEBREW_NO_INSTALL_UPGRADE=1 brew install make dpkg ldid wget
           echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
           python3 -m pip install --upgrade --break-system-packages \
               git+https://github.com/asdfzxcvbn/pyzule-rw.git
