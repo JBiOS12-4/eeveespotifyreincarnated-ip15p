@@ -71,6 +71,9 @@ jobs:
           if brew list --versions openssl@1.1 >/dev/null 2>&1; then
             brew unlink openssl@1.1
           fi
+          if [ -L /usr/local/bin/openssl ] && [ "$(readlink /usr/local/bin/openssl)" = "/usr/local/opt/openssl@1.1/bin/openssl" ]; then
+            sudo unlink /usr/local/bin/openssl
+          fi
           for tool in make dpkg ldid wget; do
             if [ -z "$(brew list --versions "$tool" 2>/dev/null)" ]; then
               HOMEBREW_NO_INSTALL_UPGRADE=1 brew install "$tool"
